@@ -5,11 +5,29 @@ description: "Every tool Fandom's MCP server offers, what it does, and whether i
 
 {/* Generated from the server's own catalog by scripts/export-mcp-tools.ts in the app repository. Don't edit by hand. */}
 
-Your MCP client picks these for you: just ask in plain words. This page is for when you want to know exactly what's there. There are 145 tools in all.
+Ask in plain words and let your MCP client choose a tool. This page is for when you want to know exactly what's there. There are 156 tools in all.
 
-Every tool takes what a person would write: channel names, @handles, YouTube channel or video links, websites, Fandom links, and the names of your lists, projects, reports, brands, audiences and campaigns. Each reply starts with how the request was read. Tools that change nothing never need permission; tools that spend AI or start a paid run say so in their description.
+Start with the names, handles and links you have. The client can look up workspace IDs and use each analysis's input schema to request evidence. Tools that run research or draft copy can use AI even when they leave your workspace unchanged.
 
 Every tool also takes an optional `enterpriseSlug` to pick a workspace (the one you used last otherwise), and tools that change something take an optional `idempotencyKey` for safe retries. A tool that takes a while replies `"working"` with a `jobId`: call `get_job` with it.
+
+## Reports and YouTube Trends
+
+Ask a research question, compare brands, check the evidence or save a report to open in Fandom. These tools use the exploration read and write permissions.
+
+| Tool | Changes anything | What it does |
+| --- | --- | --- |
+| `list_research_templates` | No | List the report templates, required inputs, choices, chapter IDs and ad tools. Supply a template ID to see its complete form. Use the IDs with run_research_report or save_research_report. |
+| `run_research_report` | No | Ask the Reports search box a question, compare names, run a guided template or request individual analyses. Returns the app link, chapters, measured results and missing inputs. Use get_job if working. Saves nothing. |
+| `list_research_analyses` | No | Discover the underlying Reports and Trends data, including mentions, sentiment, audience overlap, creators, sponsors, channel lists, videos and comment evidence. Give an analysis ID for its exact inputs before calling read_research_analysis. |
+| `read_research_analysis` | No | Run one Reports or Trends data source with its listed parameters. Preserve sample sizes, dates, coverage limits and evidence when answering. Use path and offset for detail and get_job when working. |
+| `get_youtube_trends` | No | The Trends view across all YouTube or one category. Read rising names, topics and products, sponsor changes, promotions and recommendations with the actual data dates. Use list_trends for recurring project watches. |
+| `list_research_reports` | No | The workspace’s most recently updated reports and conversations with private app links. Use get_research_report for a saved page or list_project_reports for project reports. |
+| `get_research_report` | No | Read saved chapters, notes and charts with their original subject and settings. Use run_research_report with the study ID to read live data. Private browser drafts stay in the browser. |
+| `save_research_report` | Yes | Create a new editable report from the same question, subject or template inputs as run_research_report. Returns the private workspace link. The app loads live sections when opened. Only save on request. |
+| `update_research_report` | Yes | Rename a report, append a note or add analyses. Supply the updatedAt from get_research_report to protect a teammate’s intervening changes. Refresh before retrying a conflict. |
+| `analyze_ad_creative` | No | Analyze a supplied JPEG data URL with the business domain, goal and optional copy. Only enable homepage when the user wants that public site read. Check the brief with the user before generating variations. |
+| `generate_ad_variations` | No | Use a confirmed brief, original copy and visual description. Find adjacent buyers or map the named audience. Returns checked ad variations, audience reasons and supporting evidence. No campaigns are created and nothing is posted. |
 
 ## Audience Exploration
 
@@ -54,9 +72,9 @@ Ranked, evidenced channel lists for ads or sponsorship, grown from seed channels
 | `get_inclusion_list` | No | A list's settings, how its run is going, and when it's done: how confident it is, seed data and overlap, how it was made, the top channels, and how to map them. |
 | `list_inclusion_list_channels` | No | A finished list's channels, a page at a time. Views: ranked (the list), full (everything found, including what didn't make the ranking), fan_density (channels a seed's commenters subscribe to far more than usual) and flagged (for brand-safety review; a flag never removes or down-ranks a channel). |
 | `export_inclusion_list` | No | A download link for a finished list, good for 24 hours: google_ads_csv (placements for Google Ads, in ranked order), full_csv (every channel in the full list) or workbook (Excel: every view plus how it was made). Give the person the link. |
-| `request_channel_data` | Yes | When a seed is short on data (check_inclusion_channels says what's missing and what it would add), records a request for the data team. It starts no collection itself. |
+| `request_channel_data` | Yes | When a seed is short on data (check_inclusion_channels says what's missing and what it would add), records a request for the data team. Where collecting on request is on, it also collects the channel's comments: the reply then has collecting.readyIn, and the person is emailed when it lands. Otherwise it starts no collection; say only what the reply's note says. |
 
-## Trends
+## Recurring project trends
 
 A question kept on a set of channels, answered daily or weekly.
 
